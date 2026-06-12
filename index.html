@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pump Life | Concrete Pumping Specialists — Sunshine Coast & SEQ</title>
+<meta name="description" content="Family owned concrete pumping based in Imbil, servicing the Sunshine Coast and South East Queensland. 18+ years experience. Residential, commercial & civil.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  /* ===================================================
+     VARIABLES & RESET
+  =================================================== */
+  :root{
+    --black:#0A0A0A;
+    --dark:#111111;
+    --grey:#8C8C8C;
+    --grey-light:#C4C4C4;
+    --amber:#C87D2F;
+    --amber-light:#E0A05C;
+    --ff-display:'Bebas Neue', sans-serif;
+    --ff-body:'Inter', sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--black);
+    color:var(--grey-light);
+    font-family:var(--ff-body);
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  img{ display:block; width:100%; height:100%; object-fit:cover; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  ul{ list-style:none; }
+
+  h1,h2,h3,h4{
+    font-family:var(--ff-display);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    line-height:1.05;
+    font-weight:400;
+  }
+
+  .container{
+    max-width:1320px;
+    margin:0 auto;
+    padding:0 5vw;
+  }
+
+  .section-label{
+    display:inline-block;
+    font-family:var(--ff-body);
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.25em;
+    font-size:0.75rem;
+    color:var(--amber);
+    margin-bottom:1.25rem;
+  }
+
+  /* Buttons */
+  .btn{
+    display:inline-block;
+    font-family:var(--ff-body);
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    text-indent:0.12em;
+    line-height:1;
+    font-size:0.85rem;
+    padding:1.1rem 2.4rem;
+    border-radius:0;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:all 0.25s ease;
+    white-space:nowrap;
+    text-align:center;
+  }
+  .btn-amber{
+    background:var(--amber);
+    color:var(--black);
+    border-color:var(--amber);
+  }
+  .btn-amber:hover{
+    background:var(--amber-light);
+    border-color:var(--amber-light);
+  }
+  .btn-outline{
+    background:transparent;
+    color:#fff;
+    border:1px solid rgba(255,255,255,0.35);
+  }
+  .btn-outline:hover{
+    border-color:var(--amber);
+    color:var(--amber);
+  }
+  .btn-outline-dark{
+    background:transparent;
+    color:var(--black);
+    border:1px solid rgba(10,10,10,0.4);
+  }
+  .btn-outline-dark:hover{
+    border-color:var(--black);
+    background:var(--black);
+    color:var(--amber);
+  }
+
+  /* ===================================================
+     FADE-IN ANIMATION
+  =================================================== */
+  .fade-in{
+    opacity:0;
+    transform:translateY(40px);
+    transition:opacity 0.9s ease, transform 0.9s ease;
+  }
+  .fade-in.visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ===================================================
+     NAVIGATION
+  =================================================== */
+  .navbar{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:1.4rem 5vw;
+    background:rgba(10,10,10,0.0);
+    backdrop-filter:blur(0px);
+    transition:background 0.4s ease, backdrop-filter 0.4s ease, padding 0.4s ease;
+  }
+  .navbar.scrolled{
+    background:rgba(10,10,10,0.88);
+    backdrop-filter:blur(10px);
+    padding:1rem 5vw;
+    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+
+  .logo{
+    font-family:var(--ff-display);
+    font-size:1.7rem;
+    letter-spacing:0.12em;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    gap:0.5rem;
+  }
+  .logo .dot{
+    width:8px; height:8px;
+    background:var(--amber);
+    display:inline-block;
+  }
+
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:2.5rem;
+  }
+  .nav-links a{
+    font-size:0.85rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.15em;
+    color:var(--grey-light);
+    position:relative;
+    padding-bottom:6px;
+    transition:color 0.25s ease;
+  }
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    bottom:0; left:0;
+    width:0; height:1px;
+    background:var(--amber);
+    transition:width 0.25s ease;
+  }
+  .nav-links a:hover{ color:#fff; }
+  .nav-links a:hover::after{ width:100%; }
+
+  .nav-cta{
+    margin-left:1rem;
+    padding:0.85rem 1.8rem;
+    font-size:0.78rem;
+  }
+
+  /* Hamburger */
+  .hamburger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    cursor:pointer;
+    z-index:1100;
+  }
+  .hamburger span{
+    width:26px; height:2px;
+    background:#fff;
+    transition:all 0.3s ease;
+  }
+  .hamburger.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2){ opacity:0; }
+  .hamburger.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  /* ===================================================
+     HERO
+  =================================================== */
+  .hero{
+    position:relative;
+    z-index:0;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    padding:0 5vw;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;
+    top:0; left:0; right:0; bottom:0;
+    z-index:0;
+  }
+  .hero-bg img{
+    width:100%; height:100%;
+    object-fit:cover;
+  }
+  .hero-bg::after{
+    content:'';
+    position:absolute;
+    top:0; left:0; right:0; bottom:0;
+    background:linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.75) 55%, rgba(10,10,10,0.95) 100%);
+    z-index:1;
+  }
+
+  .hero-content{
+    position:relative;
+    z-index:2;
+    max-width:900px;
+    padding-top:6rem;
+  }
+
+  .hero-eyebrow{
+    font-size:0.85rem;
+    font-weight:700;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--amber);
+    margin-bottom:1.5rem;
+  }
+
+  .hero-title{
+    display:flex;
+    flex-direction:column;
+  }
+  .hero-title .line{
+    font-size:clamp(2.6rem, 9vw, 7.5rem);
+    line-height:0.98;
+  }
+  .hero-title .line-1{
+    color:var(--grey-light);
+    font-size:clamp(1.8rem, 5.5vw, 4.2rem);
+    font-weight:400;
+    letter-spacing:0.18em;
+  }
+  .hero-title .line-2{
+    color:#fff;
+    font-size:clamp(3rem, 11vw, 8.5rem);
+  }
+  .hero-title .line-3{
+    color:var(--amber);
+    font-size:clamp(2.8rem, 10vw, 7.8rem);
+  }
+
+  .hero-sub{
+    margin-top:2rem;
+    font-size:1.05rem;
+    max-width:520px;
+    color:var(--grey-light);
+    font-weight:400;
+  }
+  .hero-sub strong{ color:#fff; font-weight:600; }
+
+  .hero-ctas{
+    margin-top:2.5rem;
+    display:flex;
+    gap:1rem;
+    flex-wrap:wrap;
+  }
+
+  .scroll-indicator{
+    position:absolute;
+    bottom:2.5rem;
+    left:5vw;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    gap:0.8rem;
+    font-size:0.7rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--grey-light);
+  }
+  .scroll-indicator .line{
+    width:1px;
+    height:50px;
+    background:rgba(255,255,255,0.3);
+    position:relative;
+    overflow:hidden;
+  }
+  .scroll-indicator .line::after{
+    content:'';
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:30%;
+    background:var(--amber);
+    animation:scrollLine 2.2s ease-in-out infinite;
+  }
+  @keyframes scrollLine{
+    0%{ transform:translateY(-100%); }
+    60%{ transform:translateY(220%); }
+    100%{ transform:translateY(220%); }
+  }
+
+  /* ===================================================
+     ABOUT STRIP (ANGLED)
+  =================================================== */
+  .about{
+    position:relative;
+    z-index:2;
+    background:var(--grey-light);
+    color:var(--black);
+    clip-path:polygon(0 4vw, 100% 0, 100% calc(100% - 4vw), 0 100%);
+    margin:-4vw 0;
+    padding:8vw 0 9vw;
+  }
+
+  .stats{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    border-top:1px solid rgba(10,10,10,0.15);
+    border-bottom:1px solid rgba(10,10,10,0.15);
+  }
+  .stat{
+    flex:1 1 200px;
+    padding:2.2rem 1.5rem;
+    border-right:1px solid rgba(10,10,10,0.15);
+  }
+  .stat:last-child{ border-right:none; }
+  .stat-num{
+    display:block;
+    font-family:var(--ff-display);
+    font-size:clamp(2.4rem, 5vw, 4rem);
+    color:var(--amber);
+    line-height:1;
+    margin-bottom:0.4rem;
+  }
+  .stat-label{
+    display:block;
+    font-size:0.78rem;
+    font-weight:700;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--black);
+  }
+
+  .about-text{
+    margin-top:3rem;
+    max-width:760px;
+  }
+  .about-text p{
+    font-size:1.15rem;
+    font-weight:400;
+    color:#1a1a1a;
+  }
+
+  /* ===================================================
+     SERVICES
+  =================================================== */
+  .services{
+    position:relative;
+    z-index:1;
+    background:var(--black);
+    padding:10vw 0 8vw;
+  }
+
+  .services-grid{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:4vw;
+    align-items:center;
+  }
+
+  .services-image{
+    height:100%;
+    min-height:480px;
+    position:relative;
+    margin-top:-4vw;
+  }
+  .services-image img{
+    height:100%;
+    filter:grayscale(15%) contrast(1.05);
+  }
+  .services-image::before{
+    content:'';
+    position:absolute;
+    top:-1.2rem; left:-1.2rem;
+    width:60%; height:60%;
+    border:1px solid var(--amber);
+    z-index:-1;
+  }
+
+  .services-content h2{
+    font-size:clamp(2.4rem, 6vw, 4.6rem);
+    color:#fff;
+    margin-bottom:1.5rem;
+  }
+  .services-content > p{
+    font-size:1.05rem;
+    color:var(--grey-light);
+    max-width:520px;
+    margin-bottom:2.2rem;
+  }
+
+  .capability-list{
+    margin-bottom:2.5rem;
+  }
+  .capability-list li{
+    position:relative;
+    padding:1rem 0 1rem 2.2rem;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    font-size:1rem;
+    font-weight:500;
+    color:#fff;
+    letter-spacing:0.02em;
+  }
+  .capability-list li:first-child{
+    border-top:1px solid rgba(255,255,255,0.08);
+  }
+  .capability-list li::before{
+    content:'';
+    position:absolute;
+    left:0; top:1.55rem;
+    width:14px; height:2px;
+    background:var(--amber);
+  }
+
+  /* ===================================================
+     WHY CHOOSE (ANGLED)
+  =================================================== */
+  .why{
+    position:relative;
+    z-index:2;
+    background:var(--dark);
+    clip-path:polygon(0 0, 100% 4vw, 100% 100%, 0 calc(100% - 4vw));
+    margin:-4vw 0;
+    padding:11vw 0 12vw;
+  }
+
+  .why-header{
+    max-width:640px;
+    margin-bottom:5vw;
+  }
+  .why-header h2{
+    font-size:clamp(2.6rem, 6.5vw, 5rem);
+    color:#fff;
+  }
+
+  .why-list{
+    display:flex;
+    flex-direction:column;
+    gap:3.5vw;
+  }
+  .why-item{
+    display:flex;
+    gap:2.5rem;
+    align-items:flex-start;
+    max-width:680px;
+  }
+  .why-item:nth-child(2){ margin-left:8%; }
+  .why-item:nth-child(3){ margin-left:16%; }
+  .why-item:nth-child(4){ margin-left:4%; }
+
+  .why-num{
+    font-family:var(--ff-display);
+    font-size:clamp(3rem, 6vw, 5.5rem);
+    color:var(--amber);
+    line-height:1;
+    flex-shrink:0;
+    min-width:90px;
+  }
+  .why-text h3{
+    font-size:clamp(1.4rem, 3vw, 2.2rem);
+    color:#fff;
+    margin-bottom:0.6rem;
+  }
+  .why-text p{
+    font-size:0.98rem;
+    color:var(--grey-light);
+    max-width:440px;
+  }
+
+  /* ===================================================
+     COVERAGE
+  =================================================== */
+  .coverage{
+    position:relative;
+    z-index:1;
+    background:var(--black);
+    padding:10vw 0;
+    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+
+  .coverage-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:5vw;
+    align-items:start;
+  }
+
+  .coverage-text h2{
+    font-size:clamp(2.4rem, 6vw, 4.6rem);
+    color:#fff;
+    margin-bottom:1.5rem;
+  }
+  .coverage-text p{
+    font-size:1.05rem;
+    color:var(--grey-light);
+    max-width:480px;
+    margin-bottom:2.2rem;
+  }
+  .coverage-text p strong{ color:var(--amber); }
+
+  .coverage-regions ul{
+    border-top:1px solid rgba(255,255,255,0.1);
+  }
+  .coverage-regions li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:1.6rem 0;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    font-family:var(--ff-display);
+    font-size:clamp(1.6rem, 3.5vw, 2.6rem);
+    color:var(--grey-light);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    transition:color 0.25s ease, padding-left 0.25s ease;
+  }
+  .coverage-regions li:hover{
+    color:var(--amber);
+    padding-left:0.8rem;
+  }
+  .coverage-regions li span{
+    font-family:var(--ff-body);
+    font-size:0.75rem;
+    letter-spacing:0.2em;
+    color:rgba(255,255,255,0.3);
+    text-transform:uppercase;
+  }
+
+  /* ===================================================
+     CONTACT
+  =================================================== */
+  .contact{
+    position:relative;
+    background:var(--black);
+    padding:10vw 0 6vw;
+  }
+
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:6vw;
+  }
+
+  .contact-info h2{
+    font-size:clamp(2.6rem, 7vw, 5.5rem);
+    color:#fff;
+    margin-bottom:1.2rem;
+  }
+  .contact-info > p{
+    font-size:1.05rem;
+    color:var(--grey-light);
+    max-width:440px;
+    margin-bottom:2.5rem;
+  }
+
+  /* Contact methods list */
+  .contact-methods{
+    border-top:1px solid rgba(255,255,255,0.1);
+  }
+  .contact-row{
+    display:flex;
+    align-items:center;
+    gap:1.4rem;
+    padding:1.5rem 0;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    transition:padding-left 0.25s ease, border-color 0.25s ease;
+  }
+  a.contact-row{ cursor:pointer; }
+  a.contact-row:hover{
+    padding-left:1rem;
+    border-color:var(--amber);
+  }
+  a.contact-row:hover .contact-text strong{ color:var(--amber); }
+  a.contact-row:hover .icon{ color:#fff; }
+
+  .contact-row .icon{
+    width:28px; height:28px;
+    color:var(--amber);
+    flex-shrink:0;
+    transition:color 0.25s ease;
+  }
+  .contact-row .icon svg{ width:100%; height:100%; }
+
+  .contact-text small{
+    display:block;
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:rgba(255,255,255,0.35);
+    margin-bottom:0.3rem;
+  }
+  .contact-text strong{
+    display:block;
+    font-size:1.3rem;
+    font-weight:600;
+    color:#fff;
+    transition:color 0.2s ease;
+  }
+
+  /* ===================================================
+     FOOTER
+  =================================================== */
+  footer{
+    background:var(--black);
+    border-top:1px solid rgba(255,255,255,0.08);
+    padding:3rem 0 2rem;
+  }
+  .footer-inner{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:center;
+    gap:1.5rem;
+  }
+  .footer-logo{
+    font-family:var(--ff-display);
+    font-size:1.4rem;
+    letter-spacing:0.12em;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    gap:0.5rem;
+  }
+  .footer-logo .dot{
+    width:7px; height:7px;
+    background:var(--amber);
+    display:inline-block;
+  }
+  .footer-details{
+    font-size:0.85rem;
+    color:var(--grey-light);
+    text-align:right;
+  }
+  .footer-details p{ margin:0.2rem 0; }
+  .footer-copy{
+    width:100%;
+    text-align:center;
+    font-size:0.78rem;
+    color:rgba(255,255,255,0.3);
+    margin-top:1.5rem;
+    padding-top:1.5rem;
+    border-top:1px solid rgba(255,255,255,0.06);
+  }
+
+  /* ===================================================
+     RESPONSIVE
+  =================================================== */
+  @media (max-width:900px){
+    .nav-links{
+      position:fixed;
+      top:0; right:0;
+      height:100vh;
+      width:75%;
+      max-width:340px;
+      background:rgba(10,10,10,0.97);
+      backdrop-filter:blur(10px);
+      flex-direction:column;
+      justify-content:center;
+      align-items:flex-start;
+      gap:2.2rem;
+      padding:0 3rem;
+      transform:translateX(100%);
+      transition:transform 0.4s ease;
+      border-left:1px solid rgba(255,255,255,0.08);
+    }
+    .nav-links.open{ transform:translateX(0); }
+    .nav-links a{ font-size:1.1rem; }
+    .nav-cta{ margin-left:0; }
+    .hamburger{ display:flex; }
+
+    .services-grid{ grid-template-columns:1fr; }
+    .services-image{ margin-top:0; min-height:340px; order:-1; }
+
+    .why-item{ flex-direction:column; gap:1rem; }
+    .why-item:nth-child(2),
+    .why-item:nth-child(3),
+    .why-item:nth-child(4){ margin-left:0; }
+
+    .coverage-grid{ grid-template-columns:1fr; gap:4rem; }
+    .contact-grid{ grid-template-columns:1fr; gap:4rem; }
+
+    .about{ clip-path:polygon(0 2.5vw, 100% 0, 100% calc(100% - 2.5vw), 0 100%); margin:-2.5vw 0; }
+    .why{ clip-path:polygon(0 0, 100% 2.5vw, 100% 100%, 0 calc(100% - 2.5vw)); margin:-2.5vw 0; }
+  }
+
+  @media (max-width:560px){
+    .stat{ flex:1 1 50%; border-bottom:1px solid rgba(10,10,10,0.15); }
+    .stat:nth-child(odd){ border-right:1px solid rgba(10,10,10,0.15); }
+    .stat:nth-child(even){ border-right:none; }
+    .hero-ctas{ flex-direction:column; align-items:stretch; }
+    .hero-ctas .btn{ text-align:center; }
+    .footer-details{ text-align:left; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===================================================
+       NAVIGATION
+  =================================================== -->
+  <nav class="navbar" id="navbar">
+    <a href="#home" class="logo">PUMP LIFE<span class="dot"></span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#coverage">Coverage</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn btn-amber nav-cta">Get a Quote</a>
+    </div>
+    <div class="hamburger" id="hamburger" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ===================================================
+       HERO
+  =================================================== -->
+  <header class="hero" id="home">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1920&q=80" alt="Concrete pump on a construction site">
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow fade-in">Imbil &amp; Sunshine Coast Based</p>
+      <h1 class="hero-title">
+        <span class="line line-1 fade-in">SOUTHEAST QLD'S</span>
+        <span class="line line-2 fade-in">CONCRETE PUMPING</span>
+        <span class="line line-3 fade-in">SPECIALISTS.</span>
+      </h1>
+      <p class="hero-sub fade-in">
+        <strong>Family owned. 18+ years experience.</strong> Based in Imbil, working right across the Sunshine Coast and South East Queensland — on time, on point, every pour.
+      </p>
+      <div class="hero-ctas fade-in">
+        <a href="tel:0421799004" class="btn btn-amber">Call Now</a>
+        <a href="#about" class="btn btn-outline">Learn More</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="line"></div>
+    </div>
+  </header>
+
+  <!-- ===================================================
+       ABOUT STRIP
+  =================================================== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="stats fade-in">
+        <div class="stat">
+          <span class="stat-num">18+</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">SEQ</span>
+          <span class="stat-label">Coverage Area</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">Family</span>
+          <span class="stat-label">Owned &amp; Operated</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">Any Job</span>
+          <span class="stat-label">Big or Small</span>
+        </div>
+      </div>
+      <div class="about-text fade-in">
+        <p>Pump Life is a family owned and operated concrete pumping business based in Imbil, servicing the Sunshine Coast and South East Queensland. With over 18 years in the concreting game, we bring more than just a pump to site — our skilled, experienced crew helps keep the whole job running smoothly, from setup to clean-up.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       SERVICES
+  =================================================== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="services-grid">
+        <div class="services-image fade-in">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80" alt="Concrete pour on site">
+        </div>
+        <div class="services-content fade-in">
+          <span class="section-label">What We Do</span>
+          <h2>Concrete Pumping, Done Right.</h2>
+          <p>From tight residential blocks to large-scale civil pours, our pumps get the mix exactly where it needs to go — clean, fast and on point. Whatever the access, whatever the size of the job, we've got the gear and the know-how to make it happen.</p>
+          <ul class="capability-list">
+            <li>Residential concrete pumping</li>
+            <li>Commercial &amp; civil projects</li>
+            <li>Hard-to-access site pumping</li>
+            <li>On-site expertise &amp; guidance</li>
+            <li>Slabs, footings, pools &amp; driveways</li>
+          </ul>
+          <a href="#contact" class="btn btn-amber">Get a Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       WHY CHOOSE PUMP LIFE
+  =================================================== -->
+  <section class="why" id="why">
+    <div class="container">
+      <div class="why-header fade-in">
+        <span class="section-label">Why Pump Life</span>
+        <h2>Built On Family, Backed By Experience.</h2>
+      </div>
+      <div class="why-list">
+        <div class="why-item fade-in">
+          <span class="why-num">01</span>
+          <div class="why-text">
+            <h3>Family Owned, Personal Service</h3>
+            <p>You're dealing directly with us — no call centres, no middlemen. Just a family business that turns up and gets it done.</p>
+          </div>
+        </div>
+        <div class="why-item fade-in">
+          <span class="why-num">02</span>
+          <div class="why-text">
+            <h3>18+ Years Hands-On Experience</h3>
+            <p>Nearly two decades in the concreting game means we've seen it all — and we know how to handle whatever your site throws at us.</p>
+          </div>
+        </div>
+        <div class="why-item fade-in">
+          <span class="why-num">03</span>
+          <div class="why-text">
+            <h3>We Help The Whole Job Run Smoothly</h3>
+            <p>Our crew doesn't just show up to pump and leave. We bring the experience to help guide the pour and keep your job on track.</p>
+          </div>
+        </div>
+        <div class="why-item fade-in">
+          <span class="why-num">04</span>
+          <div class="why-text">
+            <h3>Servicing All Of South East QLD</h3>
+            <p>Based in Imbil, travelling across the Sunshine Coast, Gympie, Noosa, Moreton Bay and Brisbane surrounds.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       COVERAGE AREA
+  =================================================== -->
+  <section class="coverage" id="coverage">
+    <div class="container">
+      <div class="coverage-grid">
+        <div class="coverage-text fade-in">
+          <span class="section-label">Where We Work</span>
+          <h2>Based In Imbil. Working Across SEQ.</h2>
+          <p>We travel across South East Queensland for the right job — from small residential pours to bigger commercial projects. <strong>Not sure if we cover your area? Give us a call.</strong></p>
+          <a href="tel:0421799004" class="btn btn-outline">Call 0421 799 004</a>
+        </div>
+        <div class="coverage-regions fade-in">
+          <ul>
+            <li>Sunshine Coast <span>Home Turf</span></li>
+            <li>Gympie Region <span>Local</span></li>
+            <li>Noosa <span>SEQ</span></li>
+            <li>Moreton Bay <span>SEQ</span></li>
+            <li>Brisbane &amp; Surrounds <span>SEQ</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       CONTACT
+  =================================================== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info fade-in">
+          <span class="section-label">Get In Touch</span>
+          <h2>Let's Get To Work.</h2>
+          <p>Got a job coming up? Reach out directly using whatever's easiest — phone, email, WhatsApp, Instagram or Messenger. We'll get back to you fast.</p>
+          <a href="tel:0421799004" class="btn btn-amber">Call 0421 799 004</a>
+        </div>
+
+        <div class="contact-methods fade-in">
+          <a class="contact-row" href="tel:0421799004">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 2.5a11 11 0 005 5L16 14l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>
+            <span class="contact-text"><small>Phone</small><strong>0421 799 004</strong></span>
+          </a>
+          <a class="contact-row" href="mailto:pumplife24@gmail.com">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg></span>
+            <span class="contact-text"><small>Email</small><strong>pumplife24@gmail.com</strong></span>
+          </a>
+          <a class="contact-row" href="https://wa.me/61421799004" target="_blank" rel="noopener">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></span>
+            <span class="contact-text"><small>WhatsApp</small><strong>+61 421 799 004</strong></span>
+          </a>
+          <a class="contact-row" href="https://instagram.com/pumplife24" target="_blank" rel="noopener">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></span>
+            <span class="contact-text"><small>Instagram</small><strong>@pumplife24</strong></span>
+          </a>
+          <div class="contact-row">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5c0 4.7-4 8.5-9 8.5-1 0-2-.1-2.9-.4L3 21l1.3-4A8.4 8.4 0 013 11.5C3 6.8 7 3 12 3s9 3.8 9 8.5z"/></svg></span>
+            <span class="contact-text"><small>Messenger</small><strong>Pump Life</strong></span>
+          </div>
+          <div class="contact-row">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="contact-text"><small>Location</small><strong>Imbil, QLD &amp; Sunshine Coast</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       FOOTER
+  =================================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">PUMP LIFE<span class="dot"></span></div>
+        <div class="footer-details">
+          <p>0421 799 004 &nbsp;·&nbsp; @pumplife24</p>
+          <p>Family owned &amp; operated — Imbil, QLD</p>
+        </div>
+        <p class="footer-copy">&copy; 2024 Pump Life. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===================================================
+    // NAVBAR: solid background on scroll
+    // ===================================================
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // ===================================================
+    // MOBILE NAV TOGGLE
+    // ===================================================
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+
+    // Close mobile menu when a link is clicked
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // ===================================================
+    // SCROLL-TRIGGERED FADE-IN ANIMATIONS
+    // ===================================================
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    fadeEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
